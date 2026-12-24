@@ -6,6 +6,8 @@ Triggers the game's **authentic native exhaust pop and flame event** (`0xD09AE49
 
 No game files or `.rpf` archives are modified.
 
+![shift-pops-larp demo](assets/demo.gif)
+
 ---
 
 ## Features
