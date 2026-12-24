@@ -28,7 +28,7 @@ No game files or `.rpf` archives are modified.
 
 ## Installation
 
-1. Download `ShiftPopBang-v1.0.0.zip` from [**Releases**](https://github.com/charliik/shift-pops-larp/releases).
+1. Download `ShiftPopBang-v1.0.1.zip` from [**Releases**](https://github.com/charliik/shift-pops-larp/releases).
 2. Copy `ShiftPopBang.asi` and `ShiftPopBang.ini` into your LMB `bin/plugins/` folder.
 3. Launch the game via LMB.
 
@@ -48,7 +48,7 @@ Changes are automatically reloaded every second while the game is running.
 | `EventHash` | `0xD09AE492` | Native event hash (`0xD09AE492` = overrun pop+flame, `0x5F6B9093` = backfire, `0x461E92AF` = variant). |
 | `Intensity` | `1.0` | Value sent to native parameter `0xEFCD993D` (`intensity`). Most vehicles clamp this around `1.0`. |
 | `OverrideIntensity` | `1` | Send `Intensity` in event parameters. |
-| `FakeEventRpm` | `0.95` | One-shot RPM passed only to the pop event (`0x21D13057` & `0x5B924509`) so low-RPM shifts still trigger cleanly (`0.0` disables). |
+| `FakeEventRpm` | `0.0` | Optional one-shot RPM passed only to the pop event (`0x21D13057` & `0x5B924509`). Default `0.0` (disabled) ensures compatibility across vehicles — values like `0.95` may help low-RPM pops on some models, but silence `0xD09AE492` on others. |
 | `FakeEventThrottle` | `0.0` | One-shot throttle (`0x918028C4`). Keep at `0.0` with `0xD09AE492` (`1.0` cancels overrun pops). |
 | `MinCooldownMs` | `35` | Minimum delay in ms between triggers on the same vehicle. |
 | `BypassInternalCooldown` | `1` | Bypass the game's 61 ms internal cooldown on genuine gear changes. |

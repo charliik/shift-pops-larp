@@ -17,7 +17,7 @@ extern "C" {
 
 namespace {
 
-constexpr const char* kPluginVersion = "1.0.0";
+constexpr const char* kPluginVersion = "1.0.1";
 
 // JOAAT32 event & parameter hashes (game_scarlett_master.exe 1.0.2.1)
 constexpr uint32_t kHashOverrun    = 0xD09AE492u; // native exhaust pop/flame (overrun) event
@@ -78,7 +78,7 @@ struct Config {
     uint32_t event_hash = kHashOverrun;
     float    intensity = 1.0f;
     bool     override_intensity = true;
-    float    fake_event_rpm = 0.95f;
+    float    fake_event_rpm = 0.0f;
     float    fake_event_throttle = 0.0f;
     uint32_t min_cooldown_ms = 35;
     bool     bypass_internal_cooldown = true;
@@ -214,7 +214,7 @@ void LoadConfig() {
     g_cfg.event_hash               = ReadIniU32(L"EventHash", kHashOverrun);
     g_cfg.intensity                = ReadIniFloat(L"Intensity", 1.0f);
     g_cfg.override_intensity       = GetPrivateProfileIntW(L"ShiftPopBang", L"OverrideIntensity", 1, g_ini_path) != 0;
-    g_cfg.fake_event_rpm           = ReadIniFloat(L"FakeEventRpm", 0.95f);
+    g_cfg.fake_event_rpm           = ReadIniFloat(L"FakeEventRpm", 0.0f);
     g_cfg.fake_event_throttle      = ReadIniFloat(L"FakeEventThrottle", 0.0f);
     g_cfg.min_cooldown_ms          = static_cast<uint32_t>(GetPrivateProfileIntW(L"ShiftPopBang", L"MinCooldownMs", 35, g_ini_path));
     g_cfg.bypass_internal_cooldown = GetPrivateProfileIntW(L"ShiftPopBang", L"BypassInternalCooldown", 1, g_ini_path) != 0;
