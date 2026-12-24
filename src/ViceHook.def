@@ -1,0 +1,7 @@
+LIBRARY ViceHook
+EXPORTS
+    getGameBase
+    logLine
+    unloadHandlerRegister
+    scriptRegister
+    scriptWait
